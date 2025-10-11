@@ -9,15 +9,33 @@
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
 
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css"> 
     
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     
     <script>
         window.lessonId = 'co-nang';
+        // Script chatbot.js đã được di chuyển xuống cuối trang để khắc phục lỗi
     </script>
 
-    <script src="../shared/chatbot.js"></script>
+    <style>
+        /* Dán CSS của file styles.css vào đây nếu cần */
+        body { font-family: sans-serif; line-height: 1.6; margin: 0; background-color: #f4f7fc;}
+        .container { max-width: 900px; margin: 20px auto; padding: 0 20px;}
+        header { background-color: #0056b3; color: white; padding: 1rem; text-align: center; }
+        .card { background-color: white; padding: 25px; margin-bottom: 25px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h2 { color: #0056b3; border-bottom: 2px solid #ffc107; padding-bottom: 10px;}
+        h3 { color: #0056b3; }
+        .illustration { max-width: 100%; height: auto; display: block; margin: 15px auto; border-radius: 5px; }
+        .chat-window { height: 300px; border: 1px solid #ccc; padding: 10px; overflow-y: auto; margin-bottom: 10px; }
+        .chat-message { margin-bottom: 10px; } .user-message { text-align: right; }
+        .ai-message { background-color: #f1f1f1; padding: 10px; border-radius: 8px; display: inline-block; max-width: 90%; text-align: left; }
+        .chat-input-area { display: flex; gap: 10px; } .chat-input-area input { flex-grow: 1; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        button { background-color: #ffc107; color: #333; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+        .feedback { margin-top: 10px; font-weight: bold; }
+        .solution { display: none; margin-top: 10px; background-color: #f0f0f0; padding: 10px; border-left: 3px solid #0056b3; }
+    </style>
+
 </head>
 <body>
     <header>
@@ -27,15 +45,7 @@
 
     <div class="container">
         <nav class="sidebar">
-            <h3>Mục lục</h3>
-            <ul>
-                <li><a href="#muc-tieu">Mục tiêu</a></li>
-                <li><a href="#ly-thuyet">Lý thuyết</a></li>
-                <li><a href="#mo-phong">Mô phỏng</a></li>
-                <li><a href="#tro-ly-ai">Trợ lý AI</a></li>
-                <li><a href="#bai-tap">Bài tập</a></li>
-            </ul>
-        </nav>
+            </nav>
 
         <main class="content">
             <section id="muc-tieu" class="card">
@@ -59,7 +69,7 @@
                     <li><strong>g:</strong> gia tốc trọng trường (thường lấy là 9.8 m/s²)</li>
                     <li><strong>h:</strong> độ cao so với mốc (m)</li>
                 </ul>
-                <img src="https://i.imgur.com/example-potential.png" alt="Vật ở trên cao có thế năng" class="illustration">
+                <img src="https://placehold.co/400x200?text=Vật+ở+trên+cao" alt="Vật ở trên cao có thế năng" class="illustration">
 
                 <h3>2. Động năng</h3>
                 <p>Là năng lượng của vật có được do chuyển động. Một vật càng chuyển động nhanh thì động năng càng lớn.</p>
@@ -68,7 +78,7 @@
                     <li><strong>m:</strong> khối lượng (kg)</li>
                     <li><strong>v:</strong> vận tốc (m/s)</li>
                 </ul>
-                <img src="https://i.imgur.com/example-kinetic.png" alt="Vật đang rơi có động năng" class="illustration">
+                <img src="https://placehold.co/400x200?text=Vật+đang+rơi" alt="Vật đang rơi có động năng" class="illustration">
 
                 <h3>3. Cơ năng </h3>
                 <p>Cơ năng của một vật là tổng động năng và thế năng của nó.</p>
@@ -76,14 +86,13 @@
                 <p><strong>Định luật bảo toàn cơ năng:</strong> Khi một vật chuyển động chỉ chịu tác dụng của trọng lực (bỏ qua ma sát), cơ năng của vật là một đại lượng không đổi.</p>
             </section>
 
-               <section id="mo-phong" class="card">
-    <h2>🔬 Mô phỏng tương tác: Công viên Năng lượng</h2>
-    <p>Hãy khám phá sự bảo toàn và chuyển hóa giữa Động năng và Thế năng qua mô phỏng "Công viên Trượt ván" nổi tiếng của PhET. Nhấn vào nút bên dưới để bắt đầu!</p>
-    
-    <a href="https://phet.colorado.edu/sims/html/energy-skate-park-basics/latest/energy-skate-park-basics_vi.html" class="button" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 15px;">
-        Mở Mô phỏng trong Tab mới
-    </a>
-</section>
+            <section id="mo-phong" class="card">
+                <h2>🔬 Mô phỏng tương tác: Công viên Năng lượng</h2>
+                <p>Hãy khám phá sự bảo toàn và chuyển hóa giữa Động năng và Thế năng qua mô phỏng "Công viên Trượt ván" nổi tiếng của PhET. Nhấn vào nút bên dưới để bắt đầu!</p>
+                <a href="https://phet.colorado.edu/sims/html/energy-skate-park-basics/latest/energy-skate-park-basics_vi.html" class="button" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 15px;">
+                    Mở Mô phỏng trong Tab mới
+                </a>
+            </section>
               
             <section id="tro-ly-ai" class="card">
                 <h3>🤖 Trợ lý AI</h3>
@@ -99,45 +108,82 @@
 
             <section id="bai-tap" class="card">
                 <h2>✍️ Bài tập & Kiểm tra</h2>
-                  <form id="interactive-quiz">
-        <h4>Câu 1: Khi một vật rơi tự do (bỏ qua ma sát), đại lượng nào sau đây được bảo toàn?</h4>
-        <div class="quiz-option">
-            <label><input type="radio" name="q1" value="a"> Chỉ động năng.</label>
-        </div>
-        <div class="quiz-option">
-            <label><input type="radio" name="q1" value="b"> Chỉ thế năng.</label>
-        </div>
-        <div class="quiz-option">
-            <label><input type="radio" name="q1" value="c"> Cơ năng.</label>
-        </div>
-        <div id="feedback-q1" class="feedback"></div>
-
-        <hr>
-
-        <h4>Câu 2: Một vật khối lượng m = 1.5 kg rơi từ độ cao h = 4 m so với mặt đất. Bỏ qua ma sát, tính vận tốc (v) của vật khi chạm đất. (Lấy g = 9.8 m/s²)</h4>
-        <label for="calc-answer">Nhập câu trả lời của bạn (m/s):</label>
-        <input type="number" id="calc-answer" step="0.01">
-        <button type="button" onclick="checkCalculation()">Kiểm tra</button>
-        <div id="feedback-q2" class="feedback"></div>
-        <div id="solution-q2" class="solution" style="display:none;">
-            <p><strong>Hướng dẫn giải:</strong></p>
-            <p>Áp dụng định luật bảo toàn cơ năng. Cơ năng tại vị trí ban đầu (độ cao h) bằng cơ năng tại mặt đất.</p>
-            <p>$$ W_{đầu} = W_{cuối} $$</p>
-            <p>$$ W_{t,max} + W_{đ,min} = W_{t,min} + W_{đ,max} $$</p>
-            <p>$$ mgh + 0 = 0 + \frac{1}{2}mv^2 $$</p>
-            <p>$$ v = \sqrt{2gh} = \sqrt{2 \cdot 9.8 \cdot 4} \approx 8.85 \, m/s $$</p>
-        </div>
-
-        <button type="submit" style="margin-top: 20px;">Xem kết quả tổng</button>
-    </form>
-    <div id="final-score" class="feedback" style="font-size: 1.2em;"></div>
-                </section>
+                <form id="interactive-quiz">
+                    <h4>Câu 1: Khi một vật rơi tự do (bỏ qua ma sát), đại lượng nào sau đây được bảo toàn?</h4>
+                    <div class="quiz-option">
+                        <label><input type="radio" name="q1" value="a"> Chỉ động năng.</label>
+                    </div>
+                    <div class="quiz-option">
+                        <label><input type="radio" name="q1" value="b"> Chỉ thế năng.</label>
+                    </div>
+                    <div class="quiz-option">
+                        <label><input type="radio" name="q1" value="c" data-correct="true"> Cơ năng.</label>
+                    </div>
+                    <div id="feedback-q1" class="feedback"></div>
+                    <hr>
+                    <h4>Câu 2: Một vật khối lượng m = 1.5 kg rơi từ độ cao h = 4 m so với mặt đất. Bỏ qua ma sát, tính vận tốc (v) của vật khi chạm đất. (Lấy g = 9.8 m/s²)</h4>
+                    <label for="calc-answer">Nhập câu trả lời của bạn (m/s):</label>
+                    <input type="number" id="calc-answer" step="0.01">
+                    <button type="button" onclick="checkCalculation()">Kiểm tra</button>
+                    <div id="feedback-q2" class="feedback"></div>
+                    <div id="solution-q2" class="solution">
+                        <p><strong>Hướng dẫn giải:</strong></p>
+                        <p>Áp dụng định luật bảo toàn cơ năng. Cơ năng tại vị trí ban đầu (độ cao h) bằng cơ năng tại mặt đất.</p>
+                        <p>$$ W_{đầu} = W_{cuối} $$</p>
+                        <p>$$ W_{t,max} + W_{đ,min} = W_{t,min} + W_{đ,max} $$</p>
+                        <p>$$ mgh + 0 = 0 + \frac{1}{2}mv^2 $$</p>
+                        <p>$$ v = \sqrt{2gh} = \sqrt{2 \cdot 9.8 \cdot 4} \approx 8.85 \, m/s $$</p>
+                    </div>
+                    <button type="submit" style="margin-top: 20px;">Xem kết quả tổng</button>
+                </form>
+                <div id="final-score" class="feedback" style="font-size: 1.2em;"></div>
+            </section>
         </main>
     </div>
 
-    <script src="app.js"></script>
- <script src="../shared/chatbot.js"></script>
+    <script>
+        // Các hàm checkCalculation() và logic cho quiz của trang này
+        // được đặt trong một DOMContentLoaded để đảm bảo HTML đã được tải
+        document.addEventListener('DOMContentLoaded', function() {
+            const quizForm = document.getElementById('interactive-quiz');
+            if (quizForm) {
+                quizForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // Logic chấm điểm có thể thêm ở đây
+                });
+            }
+
+            // Gán sự kiện cho các lựa chọn trắc nghiệm
+            document.querySelectorAll('input[name="q1"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const feedback = document.getElementById('feedback-q1');
+                    if (this.value === 'c') {
+                        feedback.textContent = 'Chính xác! Cơ năng được bảo toàn.';
+                        feedback.style.color = 'green';
+                    } else {
+                        feedback.textContent = 'Chưa đúng. Động năng và thế năng thay đổi, nhưng tổng của chúng thì không.';
+                        feedback.style.color = 'red';
+                    }
+                });
+            });
+        });
+
+        function checkCalculation() {
+            const userAnswer = parseFloat(document.getElementById('calc-answer').value);
+            const correctAnswer = 8.85;
+            const feedback = document.getElementById('feedback-q2');
+            if (Math.abs(userAnswer - correctAnswer) < 0.1) {
+                feedback.textContent = 'Chính xác!';
+                feedback.style.color = 'green';
+                document.getElementById('solution-q2').style.display = 'block';
+            } else {
+                feedback.textContent = 'Chưa đúng. Hãy thử xem lại hướng dẫn giải.';
+                feedback.style.color = 'red';
+                document.getElementById('solution-q2').style.display = 'block';
+            }
+        }
+    </script>
+    
+    <script src="../shared/chatbot.js"></script>
 </body>
 </html>
-
-
