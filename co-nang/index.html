@@ -3,185 +3,242 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bài 3: Cơ năng</title>
+    <title>Bài 3: Cơ năng và Sự bảo toàn Cơ năng</title>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
-
-    <link rel="stylesheet" href="styles.css"> 
-    
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     
     <script>
-        window.lessonId = 'co-nang';
-        // Script chatbot.js đã được di chuyển xuống cuối trang để khắc phục lỗi
+        window.lessonId = 'co-nang-bao-toan';
     </script>
 
     <style>
-        /* Dán CSS của file styles.css vào đây nếu cần */
-        body { font-family: sans-serif; line-height: 1.6; margin: 0; background-color: #f4f7fc;}
-        .container { max-width: 900px; margin: 20px auto; padding: 0 20px;}
-        header { background-color: #0056b3; color: white; padding: 1rem; text-align: center; }
-        .card { background-color: white; padding: 25px; margin-bottom: 25px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
-        h2 { color: #0056b3; border-bottom: 2px solid #ffc107; padding-bottom: 10px;}
-        h3 { color: #0056b3; }
-        .illustration { max-width: 100%; height: auto; display: block; margin: 15px auto; border-radius: 5px; }
+        :root {
+            --primary-color: #2e7d32; /* Xanh lá cây đậm */
+            --secondary-color: #ff8f00; /* Vàng cam */
+            --bg-color: #e8f5e9;
+            --card-bg-color: #ffffff;
+            --text-color: #212121;
+            --potential-color: #42a5f5; /* Màu thế năng */
+            --kinetic-color: #ef5350;   /* Màu động năng */
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; background-color: var(--bg-color); color: var(--text-color); margin: 0; }
+        .container { max-width: 950px; margin: 0 auto; padding: 20px; }
+        header { background-color: var(--primary-color); color: white; padding: 1.5rem 1rem; text-align: center; margin-bottom: 30px; position: relative; }
+        header h1 { margin: 0; font-size: 2.2em; }
+        .card { background-color: var(--card-bg-color); border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); padding: 30px; margin-bottom: 30px; }
+        h2, h3, h4 { color: var(--primary-color); }
+        h2 { border-bottom: 3px solid var(--secondary-color); padding-bottom: 10px; margin-top: 0; }
+        button { background-color: var(--secondary-color); color: white; border: none; padding: 10px 20px; font-size: 1em; border-radius: 5px; cursor: pointer; transition: all 0.3s ease; }
+        button:hover { background-color: #ff6f00; }
+        
+        .home-btn { position: absolute; top: 50%; left: 20px; transform: translateY(-50%); font-size: 28px; color: white; text-decoration: none; opacity: 0.8; }
+        
+        /* Phần I: PhET */
+        .phet-button { display: inline-block; margin-top: 15px; padding: 12px 25px; background-color: var(--primary-color); color: white; text-decoration: none; font-weight: bold; border-radius: 5px; transition: all 0.3s; }
+        .phet-button:hover { background-color: var(--secondary-color); color: var(--text-color); transform: translateY(-2px); }
+
+        /* Phần II: Mô phỏng Con lắc */
+        .pendulum-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
+        .pendulum-container { position: relative; height: 300px; }
+        #pendulum { position: absolute; width: 4px; height: 150px; background-color: #555; left: 50%; top: 20px; transform-origin: top center; }
+        #pendulum::after { content: ''; position: absolute; bottom: -20px; left: -18px; width: 40px; height: 40px; background-color: var(--primary-color); border-radius: 50%; }
+        .sim-labels { position: relative; height: 300px; }
+        .sim-label { position: absolute; font-weight: bold; background-color: rgba(255,255,255,0.8); padding: 5px; border-radius: 4px; opacity: 0; transition: opacity 0.2s; }
+        #pe-max-label { left: -30px; top: 120px; }
+        #ke-max-label { left: 50%; transform: translateX(-50%); bottom: 20px; }
+        .sim-label.visible { opacity: 1; }
+        .energy-charts { display: flex; justify-content: space-around; height: 200px; }
+        .bar-container { width: 50px; height: 100%; background-color: #f0f0f0; border: 1px solid #ccc; position: relative; text-align: center; }
+        .bar-fill { position: absolute; bottom: 0; width: 100%; transition: height 0.1s linear; }
+        .bar-label { position: absolute; bottom: -25px; width: 100%; text-align: center; font-size: 0.9em; }
+        #ke-bar { background-color: var(--kinetic-color); }
+        #pe-bar { background-color: var(--potential-color); }
+        #me-bar { background-color: #78909c; }
+
+        /* Luyện tập */
+        .feedback { margin-top: 10px; font-weight: bold; }
+        .solution { display: none; margin-top: 10px; background-color: #f9f9f9; padding: 10px; }
+        .exercise-item { border-top: 1px solid #eee; padding-top: 20px; margin-top: 20px; }
+
+        /* CSS Chatbot, Footer, Back-to-Top */
         .chat-window { height: 300px; border: 1px solid #ccc; padding: 10px; overflow-y: auto; margin-bottom: 10px; }
         .chat-message { margin-bottom: 10px; } .user-message { text-align: right; }
-        .ai-message { background-color: #f1f1f1; padding: 10px; border-radius: 8px; display: inline-block; max-width: 90%; text-align: left; }
-        .chat-input-area { display: flex; gap: 10px; } .chat-input-area input { flex-grow: 1; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
-        button { background-color: #ffc107; color: #333; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
-        .feedback { margin-top: 10px; font-weight: bold; }
-        .solution { display: none; margin-top: 10px; background-color: #f0f0f0; padding: 10px; border-left: 3px solid #0056b3; }
+        .ai-message { background-color: #f1f1f1; padding: 10px; border-radius: 8px; display: inline-block; max-width: 90%; }
+        .chat-input-area { display: flex; gap: 10px; } .chat-input-area input { flex-grow: 1; }
+        .site-footer { background-color: #333; color: #f1f1f1; padding: 30px 0; font-size: 0.9em; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .site-footer h4 { color: var(--secondary-color); } .site-footer ul { list-style-type: none; padding: 0; }
+        .site-footer a { color: #f1f1f1; text-decoration: none; }
+        #back-to-top-btn { display: none; position: fixed; bottom: 20px; right: 20px; z-index: 999; background-color: var(--secondary-color); color: var(--text-color); cursor: pointer; padding: 10px; border-radius: 50%; font-size: 18px; width: 50px; height: 50px; text-align: center; line-height: 30px; text-decoration: none; border: none;}
+        @media (max-width: 768px) { .pendulum-layout { grid-template-columns: 1fr; } }
     </style>
-
 </head>
-<body>
+<body id="page-top">
     <header>
-        <h1>Bài 3: Cơ năng</h1>
-        <p>Khoa học Tự nhiên 9 - Kết nối tri thức</p>
+        <a href="/" class="home-btn" title="Về trang chủ">🏠</a>
+        <h1>BÀI 3: CƠ NĂNG VÀ SỰ BẢO TOÀN CƠ NĂNG</h1>
     </header>
 
     <div class="container">
-        <nav class="sidebar">
-            </nav>
+        <section id="phan1" class="card">
+            <h2>Phần I: Khám phá với "Sân trượt ván Năng lượng" từ PhET</h2>
+            <p>Sử dụng mô phỏng PhET, hãy cho người trượt ván chuyển động trên đường trượt. Bật 'Biểu đồ năng lượng' và quan sát sự thay đổi của các cột Động năng, Thế năng, và Tổng năng lượng. Sau đó, hãy thử bật 'Ma sát' lên và xem điều gì xảy ra với tổng cơ năng.</p>
+            <a href="https://phet.colorado.edu/sims/html/energy-skate-park-basics/latest/energy-skate-park-basics_vi.html" target="_blank" rel="noopener noreferrer" class="phet-button">
+                Mở Thí nghiệm "Sân trượt ván Năng lượng"
+            </a>
+        </section>
 
-        <main class="content">
-            <section id="muc-tieu" class="card">
-                <h2>🎯 Mục tiêu bài học</h2>
-                <p>Sau bài học này, bạn sẽ có thể:</p>
-                <ul>
-                    <li>Hiểu được định nghĩa động năng, thế năng và cơ năng của vật.</li>
-                    <li>Biết vận dụng định luật bảo toàn cơ năng (trong trường hợp không ma sát) để giải bài toán đơn giản.</li>
-                </ul>
-            </section>
-
-            <section id="ly-thuyet" class="card">
-                <h2>📚 Lý thuyết rút gọn</h2>
-                <p>Khi một vật có khả năng thực hiện công, ta nói vật đó có năng lượng. Dạng năng lượng này được gọi là cơ năng.</p>
-                
-                <h3>1. Thế năng</h3>
-                <p>Là năng lượng của vật có được do vị trí của nó so với vật khác (thường là mặt đất). Thế năng trọng trường được tính bằng công thức:</p>
-                <p>$$ W_t = m \cdot g \cdot h $$</p>
-                <ul>
-                    <li><strong>m:</strong> khối lượng (kg)</li>
-                    <li><strong>g:</strong> gia tốc trọng trường (thường lấy là 9.8 m/s²)</li>
-                    <li><strong>h:</strong> độ cao so với mốc (m)</li>
-                </ul>
-                <img src="https://placehold.co/400x200?text=Vật+ở+trên+cao" alt="Vật ở trên cao có thế năng" class="illustration">
-
-                <h3>2. Động năng</h3>
-                <p>Là năng lượng của vật có được do chuyển động. Một vật càng chuyển động nhanh thì động năng càng lớn.</p>
-                <p>$$ W_đ = \frac{1}{2} m \cdot v^2 $$</p>
-                <ul>
-                    <li><strong>m:</strong> khối lượng (kg)</li>
-                    <li><strong>v:</strong> vận tốc (m/s)</li>
-                </ul>
-                <img src="https://placehold.co/400x200?text=Vật+đang+rơi" alt="Vật đang rơi có động năng" class="illustration">
-
-                <h3>3. Cơ năng </h3>
-                <p>Cơ năng của một vật là tổng động năng và thế năng của nó.</p>
-                <p>$$ W = W_đ + W_t $$</p>
-                <p><strong>Định luật bảo toàn cơ năng:</strong> Khi một vật chuyển động chỉ chịu tác dụng của trọng lực (bỏ qua ma sát), cơ năng của vật là một đại lượng không đổi.</p>
-            </section>
-
-            <section id="mo-phong" class="card">
-                <h2>🔬 Mô phỏng tương tác: Công viên Năng lượng</h2>
-                <p>Hãy khám phá sự bảo toàn và chuyển hóa giữa Động năng và Thế năng qua mô phỏng "Công viên Trượt ván" nổi tiếng của PhET. Nhấn vào nút bên dưới để bắt đầu!</p>
-                <a href="https://phet.colorado.edu/sims/html/energy-skate-park-basics/latest/energy-skate-park-basics_vi.html" class="button" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 15px;">
-                    Mở Mô phỏng trong Tab mới
-                </a>
-            </section>
-              
-            <section id="tro-ly-ai" class="card">
-                <h3>🤖 Trợ lý AI</h3>
-                <p>Đặt câu hỏi về Cơ năng, Động năng, Thế năng để được giải đáp nhé!</p>
-                <div id="chat-window" class="chat-window">
-                    <div class="chat-message ai-message">Chào bạn! Tôi có thể giúp gì cho bạn về bài học Cơ năng?</div>
+        <section id="phan2" class="card">
+            <h2>Phần II: Tương tác "Con lắc Bảo toàn Năng lượng"</h2>
+            <div class="pendulum-layout">
+                <div class="pendulum-container">
+                    <div id="pendulum"></div>
+                    <div class="sim-labels">
+                        <div class="sim-label" id="pe-max-label">Thế năng cực đại</div>
+                        <div class="sim-label" id="ke-max-label">Động năng cực đại</div>
+                    </div>
                 </div>
-                <div class="chat-input-area">
-                    <input type="text" id="user-input" placeholder="Ví dụ: Cơ năng là gì?">
-                    <button id="send-button">Gửi</button>
+                <div class="energy-charts">
+                    <div class="bar-container">
+                        <div class="bar-fill" id="ke-bar"></div>
+                        <div class="bar-label">Động năng</div>
+                    </div>
+                    <div class="bar-container">
+                        <div class="bar-fill" id="pe-bar"></div>
+                        <div class="bar-label">Thế năng</div>
+                    </div>
+                    <div class="bar-container">
+                        <div class="bar-fill" id="me-bar"></div>
+                        <div class="bar-label">Cơ năng</div>
+                    </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <section id="bai-tap" class="card">
-                <h2>✍️ Bài tập & Kiểm tra</h2>
-                <form id="interactive-quiz">
-                    <h4>Câu 1: Khi một vật rơi tự do (bỏ qua ma sát), đại lượng nào sau đây được bảo toàn?</h4>
-                    <div class="quiz-option">
-                        <label><input type="radio" name="q1" value="a"> Chỉ động năng.</label>
-                    </div>
-                    <div class="quiz-option">
-                        <label><input type="radio" name="q1" value="b"> Chỉ thế năng.</label>
-                    </div>
-                    <div class="quiz-option">
-                        <label><input type="radio" name="q1" value="c" data-correct="true"> Cơ năng.</label>
-                    </div>
-                    <div id="feedback-q1" class="feedback"></div>
-                    <hr>
-                    <h4>Câu 2: Một vật khối lượng m = 1.5 kg rơi từ độ cao h = 4 m so với mặt đất. Bỏ qua ma sát, tính vận tốc (v) của vật khi chạm đất. (Lấy g = 9.8 m/s²)</h4>
-                    <label for="calc-answer">Nhập câu trả lời của bạn (m/s):</label>
-                    <input type="number" id="calc-answer" step="0.01">
-                    <button type="button" onclick="checkCalculation()">Kiểm tra</button>
-                    <div id="feedback-q2" class="feedback"></div>
-                    <div id="solution-q2" class="solution">
-                        <p><strong>Hướng dẫn giải:</strong></p>
-                        <p>Áp dụng định luật bảo toàn cơ năng. Cơ năng tại vị trí ban đầu (độ cao h) bằng cơ năng tại mặt đất.</p>
-                        <p>$$ W_{đầu} = W_{cuối} $$</p>
-                        <p>$$ W_{t,max} + W_{đ,min} = W_{t,min} + W_{đ,max} $$</p>
-                        <p>$$ mgh + 0 = 0 + \frac{1}{2}mv^2 $$</p>
-                        <p>$$ v = \sqrt{2gh} = \sqrt{2 \cdot 9.8 \cdot 4} \approx 8.85 \, m/s $$</p>
-                    </div>
-                    <button type="submit" style="margin-top: 20px;">Xem kết quả tổng</button>
-                </form>
-                <div id="final-score" class="feedback" style="font-size: 1.2em;"></div>
-            </section>
-        </main>
+        <section id="phan3" class="card">
+            <h2>Phần III: Kiến thức cốt lõi cần nhớ</h2>
+            <ul>
+                <li>Cơ năng của vật là tổng động năng và thế năng của nó: <strong>W = W<sub>đ</sub> + W<sub>t</sub></strong>.</li>
+                <li>Trong quá trình chuyển động, động năng và thế năng có thể chuyển hóa qua lại lẫn nhau.</li>
+                <li><strong>Định luật bảo toàn cơ năng:</strong> Khi vật chuyển động chỉ chịu tác dụng của các lực như trọng lực, lực đàn hồi (bỏ qua ma sát, lực cản), thì cơ năng của vật là một đại lượng không đổi (được bảo toàn).</li>
+                <li>Nếu có lực cản hoặc ma sát tác dụng lên vật, cơ năng của vật không được bảo toàn mà chuyển hóa một phần thành các dạng năng lượng khác, ví dụ như nhiệt năng.</li>
+            </ul>
+        </section>
+
+        <section id="ai-chatbot-card" class="card">
+            <h3>🤖 Trợ lý AI</h3>
+            <p>Bạn có thắc mắc gì về sự chuyển hóa và bảo toàn cơ năng không?</p>
+            <div id="chat-window" class="chat-window"></div>
+            <div class="chat-input-area">
+                <input type="text" id="user-input" placeholder="Ví dụ: Tại sao cơ năng không được bảo toàn?">
+                <button id="send-button">Gửi</button>
+            </div>
+        </section>
+        
+        <section id="phan4" class="card">
+            <h2>Phần IV: Luyện tập</h2>
+            <div class="exercise-item">
+                <h4>Bài 1 (Trắc nghiệm):</h4>
+                <p>Một quả táo rơi từ trên cây xuống. Trong quá trình rơi (bỏ qua sức cản không khí), năng lượng của nó đã chuyển hóa như thế nào?</p>
+                <div><label><input type="radio" name="ex1" value="a"> Động năng chuyển hóa thành thế năng.</label></div>
+                <div><label><input type="radio" name="ex1" value="b" data-correct="true"> Thế năng chuyển hóa thành động năng.</label></div>
+                <div><label><input type="radio" name="ex1" value="c"> Cơ năng chuyển hóa thành nhiệt năng.</label></div>
+                <div id="feedback-ex1" class="feedback"></div>
+            </div>
+            <div class="exercise-item">
+                <h4>Bài 2 (Phân tích):</h4>
+                <p>Quan sát một tàu lượn siêu tốc. Tại vị trí nào trên đường đi thì thế năng của tàu là lớn nhất?</p>
+                <button onclick="toggleSolution('sol2')">Xem đáp án</button>
+                <div class="solution" id="sol2"><p><strong>Đáp án:</strong> Thế năng của tàu lớn nhất tại <strong>vị trí cao nhất</strong> trên đường đi, vì thế năng trọng trường tỉ lệ thuận với độ cao (W<sub>t</sub> = mgh).</p></div>
+            </div>
+             <div class="exercise-item">
+                <h4>Bài 3 (Vận dụng):</h4>
+                <p>Một vận động viên trượt tuyết từ đỉnh dốc xuống. Nếu bỏ qua ma sát, cơ năng của người đó ở chân dốc sẽ như thế nào so với cơ năng ở đỉnh dốc?</p>
+                <button onclick="toggleSolution('sol3')">Xem đáp án</button>
+                <div class="solution" id="sol3"><p><strong>Đáp án:</strong> Cơ năng ở chân dốc **bằng** cơ năng ở đỉnh dốc. Theo định luật bảo toàn cơ năng, khi không có ma sát, cơ năng của vật không đổi.</p></div>
+            </div>
+        </section>
     </div>
 
-    <script>
-        // Các hàm checkCalculation() và logic cho quiz của trang này
-        // được đặt trong một DOMContentLoaded để đảm bảo HTML đã được tải
-        document.addEventListener('DOMContentLoaded', function() {
-            const quizForm = document.getElementById('interactive-quiz');
-            if (quizForm) {
-                quizForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    // Logic chấm điểm có thể thêm ở đây
-                });
-            }
+    <footer class="site-footer"></footer>
+    <a href="#page-top" id="back-to-top-btn" title="Lên đầu trang">⬆️</a>
 
-            // Gán sự kiện cho các lựa chọn trắc nghiệm
-            document.querySelectorAll('input[name="q1"]').forEach(radio => {
-                radio.addEventListener('change', function() {
-                    const feedback = document.getElementById('feedback-q1');
-                    if (this.value === 'c') {
-                        feedback.textContent = 'Chính xác! Cơ năng được bảo toàn.';
-                        feedback.style.color = 'green';
-                    } else {
-                        feedback.textContent = 'Chưa đúng. Động năng và thế năng thay đổi, nhưng tổng của chúng thì không.';
-                        feedback.style.color = 'red';
-                    }
-                });
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- PHẦN II: MÔ PHỎNG CON LẮC ---
+        const pendulum = document.getElementById('pendulum');
+        const keBar = document.getElementById('ke-bar');
+        const peBar = document.getElementById('pe-bar');
+        const meBar = document.getElementById('me-bar');
+        const peMaxLabel = document.getElementById('pe-max-label');
+        const keMaxLabel = document.getElementById('ke-max-label');
+
+        let startTime = null;
+        const animationDuration = 3000; // 3 giây cho một chu kỳ
+        const maxAngle = 45; // Độ
+
+        function animatePendulum(timestamp) {
+            if (!startTime) startTime = timestamp;
+            const elapsed = timestamp - startTime;
+            
+            // Tính toán góc dao động theo hàm cos
+            const angle = maxAngle * Math.cos(2 * Math.PI * elapsed / animationDuration);
+            pendulum.style.transform = `rotate(${angle}deg)`;
+
+            // Tính toán năng lượng
+            // Thế năng tỉ lệ với (1 - cos(theta)), xấp xỉ sin^2(theta)
+            const normalizedHeight = (1 - Math.cos(angle * Math.PI / 180)) / (1 - Math.cos(maxAngle * Math.PI / 180));
+            const potentialEnergy = normalizedHeight * 100; // %
+            // Động năng = Cơ năng - Thế năng
+            const kineticEnergy = 100 - potentialEnergy; // %
+
+            // Cập nhật biểu đồ cột
+            peBar.style.height = `${potentialEnergy}%`;
+            keBar.style.height = `${kineticEnergy}%`;
+            meBar.style.height = '100%'; // Cơ năng không đổi
+            
+            // Hiển thị nhãn
+            if (Math.abs(angle) > maxAngle - 2) { // Gần biên
+                peMaxLabel.classList.add('visible');
+                keMaxLabel.classList.remove('visible');
+            } else if (Math.abs(angle) < 2) { // Gần vị trí cân bằng
+                keMaxLabel.classList.add('visible');
+                peMaxLabel.classList.remove('visible');
+            } else {
+                peMaxLabel.classList.remove('visible');
+                keMaxLabel.classList.remove('visible');
+            }
+            
+            requestAnimationFrame(animatePendulum);
+        }
+        if (pendulum) {
+           requestAnimationFrame(animatePendulum);
+        }
+
+        // --- PHẦN IV: LUYỆN TẬP ---
+        document.querySelectorAll('input[name="ex1"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const feedback = document.getElementById('feedback-ex1');
+                if (this.dataset.correct) {
+                    feedback.textContent = 'Chính xác! Khi rơi xuống, độ cao giảm (thế năng giảm) và vận tốc tăng (động năng tăng).';
+                    feedback.className = 'feedback correct';
+                } else {
+                    feedback.textContent = 'Chưa đúng, hãy suy nghĩ lại về sự thay đổi độ cao và vận tốc.';
+                    feedback.className = 'feedback incorrect';
+                }
             });
         });
+        window.toggleSolution = function(id) {
+            const sol = document.getElementById(id);
+            sol.style.display = sol.style.display === 'block' ? 'none' : 'block';
+        };
 
-        function checkCalculation() {
-            const userAnswer = parseFloat(document.getElementById('calc-answer').value);
-            const correctAnswer = 8.85;
-            const feedback = document.getElementById('feedback-q2');
-            if (Math.abs(userAnswer - correctAnswer) < 0.1) {
-                feedback.textContent = 'Chính xác!';
-                feedback.style.color = 'green';
-                document.getElementById('solution-q2').style.display = 'block';
-            } else {
-                feedback.textContent = 'Chưa đúng. Hãy thử xem lại hướng dẫn giải.';
-                feedback.style.color = 'red';
-                document.getElementById('solution-q2').style.display = 'block';
-            }
-        }
+        // --- FOOTER & BACK-TO-TOP ---
+        const backToTopBtn = document.getElementById("back-to-top-btn");
+        if(backToTopBtn){ window.onscroll = () => { backToTopBtn.style.display = (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) ? "block" : "none"; }; }
+        const footer = document.querySelector('.site-footer');
+        if (footer) footer.innerHTML = `<div class="container"><div class="footer-grid"><div><h4>Nguồn tham khảo</h4><ul><li>Sách giáo khoa.</li><li>PhET Interactive Simulations.</li></ul></div><div><h4>Về trang web</h4><ul><li><a href="/">Về trang danh sách học liệu</a></li></ul></div><div><h4>Bản quyền & Liên hệ</h4><p>&copy; ${new Date().getFullYear()}</p><p>Góp ý: <a href="mailto:gopy@example.com">gopy@example.com</a></p></div></div></div>`;
+    });
     </script>
     
     <script src="../shared/chatbot.js"></script>
